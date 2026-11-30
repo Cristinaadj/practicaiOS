@@ -1,15 +1,24 @@
-//
-//  MusicVideoView.swift
-//  practicaiOS
-//
-//  Created by user306153 on 11/30/26.
-//
-
 import SwiftUI
 
 struct MusicVideoView: View {
+    @State private var searchText = ""
+    @State private var songStore = SongStore()
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack{
+            
+            List(content: {
+                Text("MusicVideo1") // Example
+            })
+            
+            .navigationTitle("Music Videos")
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Introduce song name"
+            )
+            .onSubmit(of:.search) {
+                songStore.getDataForSong(searchText, true)
+            }
+        }
     }
 }
 
