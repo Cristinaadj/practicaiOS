@@ -19,7 +19,7 @@ class SongStore {
         
     }
     
-    func getDataForSong(_ songText:String, isMusicVideo:Bool){
+    func getDataForSong(_ songText:String, _ isMusicVideo:Bool){
         state = APIState.loading
         
         
