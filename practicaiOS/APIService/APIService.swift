@@ -1,5 +1,9 @@
 import Foundation
 
+struct SearchResponse: Decodable {
+    let results: [Song]
+}
+
 struct APIService {
     
     static func fetchData(stringURL: String) async throws -> [Song]{
@@ -13,10 +17,12 @@ struct APIService {
             guard let responseHttp = response as? HTTPURLResponse, (200...299).contains(responseHttp.statusCode) else {
                 throw APIError.invalidResponse
             }
-            return try JSONDecoder().decode([Song].self, from: data)
+            return try JSONDecoder().decode(SearchResponse.self, from: data).results
             
         } catch let error as DecodingError{
             throw APIError.decoding(error)
+        } catch let error as APIError {
+            throw error
         } catch {
             throw APIError.networkError(error)
         }

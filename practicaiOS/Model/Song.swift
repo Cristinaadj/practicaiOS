@@ -5,7 +5,7 @@ struct Song: Identifiable, Decodable, Equatable {
     let kind: String
     let name: String
     let artistName: String
-    let collectionName: String
+    let collectionName: String?
     let artworkUrl: String?
     let releaseDate: String?
     let genre: String?
@@ -13,7 +13,7 @@ struct Song: Identifiable, Decodable, Equatable {
     let price: Double?
     let currency: String?
     let country: String
-    let previewUrl: String
+    let previewUrl: String?
     let trackExplicitness: String?
     
     
@@ -65,6 +65,10 @@ struct Song: Identifiable, Decodable, Equatable {
     
     var displayGenre: String {
         genre ?? "Genre not available"
+    }
+    
+    var displayAlbum: String {
+        collectionName ?? "Album not available"
     }
     
     var artworkURL: URL? {
