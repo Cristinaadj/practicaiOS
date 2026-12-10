@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var favoritesStore = FavoritesStore()
+
     var body: some View {
         TabView {
             SongView()
@@ -12,8 +14,13 @@ struct ContentView: View {
                 .tabItem {
                     Label("Video", systemImage: "play.rectangle")
                 }
+            FavoritesView()
+                .tabItem {
+                    Label("Favorites", systemImage: "heart")
+                }
         }
         .tint(Color("PrimaryFontColor"))
+        .environment(favoritesStore)
     }
 }
 

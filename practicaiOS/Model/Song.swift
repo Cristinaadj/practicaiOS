@@ -1,6 +1,6 @@
 import Foundation
 
-struct Song: Identifiable, Decodable, Equatable {
+struct Song: Identifiable, Codable, Equatable {
     let id: Int
     let kind: String
     let name: String

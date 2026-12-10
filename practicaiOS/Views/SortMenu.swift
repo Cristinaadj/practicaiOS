@@ -1,18 +1,32 @@
-//
-//  SortMenu.swift
-//  practicaiOS
-//
-//  Created by user306153 on 12/10/26.
-//
-
 import SwiftUI
 
 struct SortMenu: View {
+    
+    @Binding var sortOption: SortOption
+    @Binding var ascending: Bool
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Menu {
+            Picker("Sort by", selection: $sortOption) {
+                ForEach(SortOption.allCases) { option in
+                    Text(option.rawValue).tag(option)
+                }
+            }
+            
+            Picker("Order", selection: $ascending) {
+                Label("Ascending", systemImage: "arrow.up").tag(true)
+                Label("Descending", systemImage: "arrow.down").tag(false)
+            }
+            .disabled(sortOption == .relevance)
+        } label: {
+            Image(systemName: "arrow.up.arrow.down")
+        }
     }
 }
 
 #Preview {
-    SortMenu()
+    SortMenu(
+            sortOption: .constant(.relevance),
+            ascending: .constant(true)
+        )
 }

@@ -1,18 +1,39 @@
-//
-//  FavoritesView.swift
-//  practicaiOS
-//
-//  Created by user306153 on 12/10/26.
-//
-
 import SwiftUI
 
 struct FavoritesView: View {
+    @Environment(FavoritesStore.self) private var favoritesStore
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            Group {
+                if favoritesStore.favorites.isEmpty {
+                    Text("No favorites yet")
+                        .foregroundStyle(.secondary)
+                } else {
+                    List(favoritesStore.favorites) { song in
+                        NavigationLink {
+                           SongDetailView(song: song)
+                        } label: {
+                            ResultRowView(song: song)
+                        }
+                    }
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Favorites")
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundStyle(Color("PrimaryFontColor"))
+                        .padding(.top, 48)
+                }
+            }
+        }
     }
 }
 
+
+
 #Preview {
     FavoritesView()
+        .environment(FavoritesStore())
 }

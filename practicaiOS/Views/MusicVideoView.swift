@@ -3,6 +3,8 @@ import SwiftUI
 struct MusicVideoView: View {
     @State private var searchText = ""
     @State private var songStore = SongStore()
+    @State private var sortOption = SortOption.relevance
+    @State private var ascending = true
     
     var body: some View {
         NavigationStack{
@@ -30,7 +32,7 @@ struct MusicVideoView: View {
                         .foregroundStyle(Color("PrimaryFontColor"))
                         
                     } else {
-                        List(songs) { song in
+                        List(sortOption.sort(songs, ascending: ascending)) { song in
                             NavigationLink {
                                 MusicVideoDetailView(song: song)
                             } label: { ResultRowView(song: song) }
@@ -48,6 +50,9 @@ struct MusicVideoView: View {
                         .font(.system(size: 32, weight: .bold))
                         .foregroundStyle(Color("PrimaryFontColor"))
                         .padding(.top, 48)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    SortMenu(sortOption: $sortOption, ascending: $ascending)
                 }
             }
 

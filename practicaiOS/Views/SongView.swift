@@ -3,6 +3,8 @@ import SwiftUI
 struct SongView: View {
     @State private var searchText = ""
     @State private var songStore = SongStore()
+    @State private var sortOption = SortOption.relevance
+    @State private var ascending = true
     
     var body: some View {
         NavigationStack{
@@ -18,7 +20,7 @@ struct SongView: View {
                             .controlSize(.large)
                             .tint(Color("PrimaryFontColor"))
                             .scaleEffect(1.5)
-                                               
+                        
                         Text("Loading songs...")
                             .font(.subheadline)
                             .foregroundStyle(Color("SecondaryFontColor"))
@@ -28,7 +30,7 @@ struct SongView: View {
                     if songs.isEmpty {
                         Text("No results found for \"\(searchText)\"").bold()
                     } else {
-                        List(songs) { song in
+                        List(sortOption.sort(songs, ascending: ascending)) { song in
                             NavigationLink {
                                 SongDetailView(song: song)
                             } label: { ResultRowView(song: song) }
@@ -47,6 +49,9 @@ struct SongView: View {
                         .foregroundStyle(Color("PrimaryFontColor"))
                         .padding(.top, 48)
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    SortMenu(sortOption: $sortOption, ascending: $ascending)
+                }
             }
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Introduce song name"
@@ -55,9 +60,13 @@ struct SongView: View {
                 songStore.getDataForSong(searchText, false)
             }
             
-        }   // } de navigationstack
+        }
     }
-}
+    
+    
+}   // } de navigationstack
+
+
 
 #Preview {
     SongView()

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SongDetailView: View {
     
+    @Environment(FavoritesStore.self) private var favoritesStore
     let song: Song
     
     var body: some View {
@@ -72,8 +73,18 @@ struct SongDetailView: View {
             }
             .padding(.bottom, 24)           // } de vstack
         }
-        .navigationTitle("Song Detail")     // } de scrollview
+        .navigationTitle("Song Detail")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    favoritesStore.toggle(song)
+                } label: {
+                    Image(systemName: favoritesStore.isFavorite(song) ? "heart.fill" : "heart")
+                        .foregroundStyle(favoritesStore.isFavorite(song) ? .red : .primary)
+                }
+            }
+        }       
 
     }                                       // } de someview
     
@@ -98,4 +109,5 @@ struct SongDetailView: View {
             country: "Colombia", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/82/35/af8235a9-c0b7-23ae-410c-6eac4e44bdd9/mzaf_7487086402820102212.plus.aac.p.m4a", trackExplicitness: "explicit"
         ))
     }
+    .environment(FavoritesStore())
 }

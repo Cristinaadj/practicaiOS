@@ -7,7 +7,7 @@ class SongStore {
     
     func getDataFromAPI(_ url:String){
         state = APIState.loading
-        
+        	
         Task{
             do {
                 let posts = try await APIService.fetchData(stringURL: url)

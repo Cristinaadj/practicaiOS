@@ -3,6 +3,7 @@ import AVKit
 
 struct MusicVideoDetailView: View {
     
+    @Environment(FavoritesStore.self) private var favoritesStore
     let song: Song
     
     var body: some View {
@@ -59,6 +60,17 @@ struct MusicVideoDetailView: View {
         }
         .navigationTitle("Music Video Detail")  // } de scrollview
         .navigationBarTitleDisplayMode(.inline)
+        
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    favoritesStore.toggle(song)
+                } label: {
+                    Image(systemName: favoritesStore.isFavorite(song) ? "heart.fill" : "heart")
+                        .foregroundStyle(favoritesStore.isFavorite(song) ? .red : .primary)
+                }
+            }
+        } 
     }                                       // } de someview
     
     // Icono de respaldo (fallo o sin URL)
@@ -108,4 +120,5 @@ struct MusicVideoDetailRowView: View {
             country: "Colombia", previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/82/35/af8235a9-c0b7-23ae-410c-6eac4e44bdd9/mzaf_7487086402820102212.plus.aac.p.m4a", trackExplicitness: "explicit"
         ))
     }
+    .environment(FavoritesStore())
 }
