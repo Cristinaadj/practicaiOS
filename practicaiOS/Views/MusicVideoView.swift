@@ -6,19 +6,59 @@ struct MusicVideoView: View {
     
     var body: some View {
         NavigationStack{
-            
-            List(content: {
-                Text("MusicVideo1") // Example
-            })
-            
-            .navigationTitle("Music Videos")
+            Group {
+                switch songStore.state {
+                case .idle:
+                    Text("Seach for a music video or artist")
+                        .foregroundStyle(Color("PrimaryFontColor"))
+                    
+                case .loading:
+                    VStack(spacing: 32) {
+                        ProgressView()
+                            .controlSize(.large)
+                            .tint(Color("PrimaryFontColor"))
+                            .scaleEffect(1.5)
+                                               
+                        Text("Loading songs...")
+                            .font(.subheadline)
+                            .foregroundStyle(Color("SecondaryFontColor"))
+                    }
+                    
+                case .loaded(let songs):
+                    if songs.isEmpty {
+                        Text("No results found for \"\(searchText)\"").bold()
+                        .foregroundStyle(Color("PrimaryFontColor"))
+                        
+                    } else {
+                        List(songs) { song in
+                            NavigationLink {
+                                MusicVideoDetailView(song: song)
+                            } label: { ResultRowView(song: song) }
+                        }
+                    }
+                    
+                case .error(let message):
+                    Text(message).foregroundStyle(.red)
+                }
+                
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Music Videos")
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundStyle(Color("PrimaryFontColor"))
+                        .padding(.top, 48)
+                }
+            }
+
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Introduce song name"
+                        prompt: "Introduce music video name"
             )
             .onSubmit(of:.search) {
                 songStore.getDataForSong(searchText, true)
             }
-        }
+            
+        }   // } de navigationstack
     }
 }
 

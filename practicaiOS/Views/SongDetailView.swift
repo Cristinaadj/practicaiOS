@@ -36,7 +36,9 @@ struct SongDetailView: View {
                 }
                 
                 Text(song.duration)
+                    .padding(.top, 10)
                     .font(.headline)
+                    .foregroundStyle(Color("SecondaryFontColor"))
                 
                 VStack {
                     Text(song.name)
@@ -44,11 +46,14 @@ struct SongDetailView: View {
                         .font(.title2)
                         .fontWeight(.bold)
                         .multilineTextAlignment(.center)
+                        .foregroundStyle(Color("PrimaryFontColor"))
+
                     
                     Text(song.artistName)
                         .font(.headline)
-                        .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
+                        .foregroundStyle(Color("SecondaryFontColor"))
+
                 }.padding(.horizontal, 32)
                 
                 Divider().frame(height:15).padding()
@@ -57,6 +62,7 @@ struct SongDetailView: View {
                     DetailRowView(label: "Genre", value: song.displayGenre)
                     DetailRowView(label: "Release", value: song.formattedReleaseDate)
                     DetailRowView(label: "Album", value: song.displayAlbum)
+                    DetailRowView(label: "Country", value: song.displayCountry)
                     DetailRowView(label: "Explicitness", value: song.trackExplicitnessText)
                     DetailRowView(label: "Price", value: song.formattedPrice)
                     
@@ -67,7 +73,8 @@ struct SongDetailView: View {
             .padding(.bottom, 24)           // } de vstack
         }
         .navigationTitle("Song Detail")     // } de scrollview
-        
+        .navigationBarTitleDisplayMode(.inline)
+
     }                                       // } de someview
     
     // Icono de respaldo (fallo o sin URL)
@@ -81,32 +88,6 @@ struct SongDetailView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
-
-
-struct DetailRowView: View {
-    let label: String
-    let value: String
-    
-    var body: some View {
-        HStack (spacing: 12){
-            Text(label)
-                .font(.body)
-                .fontWeight(.semibold)
-                .foregroundStyle(.secondary)
-            
-            Spacer()
-            
-            Text(value)
-                .font(.body)
-                .multilineTextAlignment(.trailing)
-        }
-        .padding(.vertical, 4)
-        
-    }
-}
-
-
-
 
 #Preview {
     NavigationStack {

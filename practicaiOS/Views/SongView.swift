@@ -10,10 +10,19 @@ struct SongView: View {
                 switch songStore.state {
                 case .idle:
                     Text("Seach for a song or artist")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color("PrimaryFontColor"))
                     
                 case .loading:
-                    ProgressView()
+                    VStack(spacing: 32) {
+                        ProgressView()
+                            .controlSize(.large)
+                            .tint(Color("PrimaryFontColor"))
+                            .scaleEffect(1.5)
+                                               
+                        Text("Loading songs...")
+                            .font(.subheadline)
+                            .foregroundStyle(Color("SecondaryFontColor"))
+                    }
                     
                 case .loaded(let songs):
                     if songs.isEmpty {
@@ -22,7 +31,7 @@ struct SongView: View {
                         List(songs) { song in
                             NavigationLink {
                                 SongDetailView(song: song)
-                            } label: { SongRowView(song: song) }
+                            } label: { ResultRowView(song: song) }
                         }
                     }
                     
@@ -31,7 +40,14 @@ struct SongView: View {
                 }
                 
             }
-            .navigationTitle("Songs")
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Songs")
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundStyle(Color("PrimaryFontColor"))
+                        .padding(.top, 48)
+                }
+            }
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always),
                         prompt: "Introduce song name"
             )
@@ -40,21 +56,6 @@ struct SongView: View {
             }
             
         }   // } de navigationstack
-    }
-}
-
-
-struct SongRowView: View {
-    let song: Song
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(song.name)
-                .font(.headline)
-            Text(song.artistName)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
     }
 }
 

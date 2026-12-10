@@ -1,18 +1,24 @@
-//
-//  DetailRowView.swift
-//  practicaiOS
-//
-//  Created by user306153 on 12/7/26.
-//
-
 import SwiftUI
 
 struct DetailRowView: View {
+    let label: String
+    let value: String
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
+        HStack (spacing: 12){
+            Text(label)
+                .font(.body)
+                .fontWeight(.semibold)
+                .foregroundStyle(Color("PrimaryFontColor"))
 
-#Preview {
-    DetailRowView()
+            Spacer()
+            
+            Text(value)
+                .font(.body)
+                .multilineTextAlignment(.trailing)
+                .foregroundStyle(Color("SecondaryFontColor"))
+        }
+        .padding(.vertical, 4)
+        
+    }
 }
