@@ -35,10 +35,6 @@ struct Song: Identifiable, Codable, Equatable {
     }
     
     
-    var isExplicit: Bool {
-        trackExplicitness?.lowercased() == "explicit"
-    }
-    
     var duration: String {
         guard let time, time >= 0 else { return "Duration not available" }
         

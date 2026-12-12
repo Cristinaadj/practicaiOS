@@ -8,7 +8,7 @@ struct FavoritesView: View {
             Group {
                 if favoritesStore.favorites.isEmpty {
                     Text("No favorites yet")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color("PrimaryFontColor"))
                 } else {
                     List(favoritesStore.favorites) { song in
                         NavigationLink {

@@ -48,6 +48,7 @@ struct SongView: View {
                         .font(.system(size: 32, weight: .bold))
                         .foregroundStyle(Color("PrimaryFontColor"))
                         .padding(.top, 48)
+                        .padding(.bottom, 48)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     SortMenu(sortOption: $sortOption, ascending: $ascending)

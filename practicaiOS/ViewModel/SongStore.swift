@@ -3,6 +3,7 @@ import Foundation
 
 @Observable //constantemente mirando si hay cambios
 class SongStore {
+    
     private(set) var state = APIState.idle
     
     func getDataFromAPI(_ url:String){
@@ -19,13 +20,13 @@ class SongStore {
         
     }
     
+    
     func getDataForSong(_ songText:String, _ isMusicVideo:Bool){
         state = APIState.loading
         
-        
         let trimmedText = songText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmedText.isEmpty == false else {
-            state = APIState.error("Invalid input") // provisional (cambiar)
+            state = APIState.error("Invalid input")
             return
         }
         
@@ -45,7 +46,6 @@ class SongStore {
 
         getDataFromAPI(urlString)
     }
-    
     
     
 }

@@ -86,31 +86,6 @@ struct MusicVideoDetailView: View {
 }
 
 
-struct MusicVideoDetailRowView: View {
-    let label: String
-    let value: String
-    
-    var body: some View {
-        HStack (spacing: 12){
-            Text(label)
-                .font(.body)
-                .fontWeight(.semibold)
-                .foregroundStyle(.secondary)
-            
-            Spacer()
-            
-            Text(value)
-                .font(.body)
-                .multilineTextAlignment(.trailing)
-        }
-        .padding(.vertical, 4)
-        
-    }
-}
-
-
-
-
 #Preview {
     NavigationStack {
         MusicVideoDetailView(song: Song(
